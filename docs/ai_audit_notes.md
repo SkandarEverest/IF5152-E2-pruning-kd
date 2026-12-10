@@ -21,4 +21,11 @@ Tool: Claude Code (Claude Opus 5.5) in VS Code. I reviewed every file, and verif
   3.13e8, matching Li et al. Table 1. Filter pruning with ratio 0 reproduces the dense model's logits with max |diff| = 0.0.
   ONNX vs. PyTorch max |diff| is ≤ 1e-4 for every exported model.
 
+- **Notebook generator emitted an invalid cell (crash on first Kaggle run).** `tools/build_notebook.py` wraps every
+  `src/*.py` in a `%%writefile` cell. `src/__init__.py` was empty, so the generated cell was just `%%writefile src/__init__.py`
+  with no body, and IPython raised `UsageError: %%writefile is a cell magic, but the cell body is empty`. The local smoke
+  test ran the `src` modules directly and never executed the generated notebook, so the bug only appeared on Kaggle.
+  Fix: give `__init__.py` a comment line, and add a check that no `%%writefile` cell is empty. Lesson: smoke-test the
+  artifact that actually gets deployed (the notebook), not only the code it is built from.
+
 (add any further issues seen while running on Kaggle here)

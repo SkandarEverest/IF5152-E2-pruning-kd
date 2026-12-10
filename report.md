@@ -123,7 +123,8 @@ Observations to fill in:
 **Errors I caught:**
 - **Wrong "ideal speedup" curve (silent, visual).** The first version of the speedup figure drew the ideal line as a straight segment from (0 %, 1×) to (90 %, 10×), but the ideal for a MAC reduction r is 1/(1 − r), which is convex: 50 % → 2×, not 5.5×. The code ran without error, and the plot would have made structured pruning look much further below ideal than it is. I caught it by checking r = 50 % by hand and fixed it in `src/plots.py`.
 - **Paper-fidelity trap.** The lab helper that the tool would naturally reuse ranks channels by BN |γ| (Network Slimming), not by filter L1 norm. I added an explicit check against Li et al. §3.1 and made L1 the default. BN-γ became an ablation (§5.2).
-- ⟦any issue seen during the Kaggle run⟧
+- **Invalid generated notebook (crashed on the first Kaggle run).** The tool's notebook generator embeds each `src/*.py` file in a `%%writefile` cell. The empty `src/__init__.py` produced a cell with no body, and IPython raised `UsageError: %%writefile is a cell magic, but the cell body is empty`. The AI's local smoke test had run the Python modules directly and never the generated notebook, so the deployed file was untested. Fixed by giving the file a comment line and adding a check that no `%%writefile` cell is empty.
+- ⟦any further issue seen during the Kaggle run⟧
 
 **Checks that guarded against fabricated or incorrect results:**
 - Param and MAC counts match Table 1 exactly.
