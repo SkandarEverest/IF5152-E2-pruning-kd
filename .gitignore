@@ -1,0 +1,9 @@
+data/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.zip
+__pycache__/
+.venv/
+.DS_Store

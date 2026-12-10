@@ -1,0 +1,7 @@
+# Exact versions used for the reported run are in results/pip_freeze.txt and results/env_*.json
+torch>=2.3
+torchvision>=0.18
+onnx>=1.15
+onnxruntime>=1.17
+numpy>=1.24
+matplotlib>=3.7
