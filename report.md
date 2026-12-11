@@ -166,4 +166,4 @@ More figures are in `results/`: `fig1` (accuracy vs sparsity), `fig4` (model siz
 - **Unstructured sparsity up to 90 % gives about 1.0× and an unchanged model file.** The deployed graph is dense, global pruning removes MAC-light weights, and sparse kernels only break even at about 80–99 % sparsity, depending on the hardware.
 - **KD is worth adding only at aggressive compression** (+2.4 pp at 75 %).
 
-**Reproduce:** on Kaggle (T4, Internet on), import `notebooks/e2_pruning_kd.ipynb` and run **Save & Run All** (about 67 minutes). This regenerates every number and figure in `results/`.
+**Reproduce:** executed run at https://www.kaggle.com/code/skandareverest/notebook2e147745d5. To rerun on Kaggle (T4, Internet on), import `notebooks/e2_pruning_kd.ipynb` and run **Save & Run All** (about 67 minutes). This regenerates every number and figure in `results/`.

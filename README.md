@@ -21,6 +21,8 @@ Report: [`report.md`](report.md) / [`report.pdf`](report.pdf) (5 pages; `python 
 ## Reproduce
 
 ### Kaggle (used for the reported numbers)
+Executed run: <https://www.kaggle.com/code/skandareverest/notebook2e147745d5>
+
 1. Upload `notebooks/e2_pruning_kd.ipynb` to Kaggle. In Settings, choose *Accelerator: GPU T4* and *Internet: On*.
 2. **Save Version → Save & Run All**, then download `results.zip` from the version's Output.
 
