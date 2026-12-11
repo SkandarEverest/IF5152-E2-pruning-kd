@@ -7,7 +7,7 @@
 **Question:** does pruning give the accuracy, size and speed the paper reports? Does *unstructured* sparsity produce any real
 wall-clock speedup on dense hardware? Does KD recover the accuracy lost to pruning?
 
-Report: [`report.md`](report.md). Figures and tables: [`results/`](results/) (`summary.md` has every number).
+Report: [`report.md`](report.md) / [`report.pdf`](report.pdf) (5 pages; `python tools/render_report.py` rebuilds the PDF). Figures and tables: [`results/`](results/) (`summary.md` has every number).
 
 **Headline results (Kaggle T4 + 4-vCPU Xeon, seed 42):**
 
