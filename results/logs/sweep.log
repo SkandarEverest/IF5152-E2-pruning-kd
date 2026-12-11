@@ -1,0 +1,235 @@
+[sweep] loaded baseline/teacher: test acc 92.92%  (ckpt says 92.92)
+
+[sweep] === dense (dense, -) — acc before fine-tune: 92.92%
+[sweep] dense_none: acc 92.92%  params 14.99M (nnz 14.99M)  MACs 313.5M (nnz 313.5M)  ONNX 57.2MB (gz 53.1)  ORT-1T 9.61ms  ORT-4T 5.37ms  GPU-b256 33.5705ms  |diff| 1.91e-06
+[sweep] elapsed 0.2 min
+
+[sweep] === pruneA (structured, l1) — acc before fine-tune: 13.00%
+  [pruneA_ce] epoch 1/10  loss 0.0416  test_acc 90.87%  (10.2s)
+  [pruneA_ce] epoch 2/10  loss 0.0363  test_acc 91.71%  (7.4s)
+  [pruneA_ce] epoch 3/10  loss 0.0313  test_acc 91.66%  (7.5s)
+  [pruneA_ce] epoch 4/10  loss 0.0235  test_acc 91.91%  (7.6s)
+  [pruneA_ce] epoch 5/10  loss 0.0188  test_acc 92.36%  (7.5s)
+  [pruneA_ce] epoch 6/10  loss 0.0133  test_acc 92.79%  (7.4s)
+  [pruneA_ce] epoch 7/10  loss 0.0093  test_acc 92.96%  (7.3s)
+  [pruneA_ce] epoch 8/10  loss 0.0080  test_acc 92.92%  (7.3s)
+  [pruneA_ce] epoch 9/10  loss 0.0060  test_acc 92.96%  (7.2s)
+  [pruneA_ce] epoch 10/10  loss 0.0061  test_acc 92.89%  (7.2s)
+[sweep] pruneA_ce: acc 92.89%  params 5.40M (nnz 5.40M)  MACs 206.3M (nnz 206.3M)  ONNX 20.6MB (gz 19.1)  ORT-1T 4.55ms  ORT-4T 2.70ms  GPU-b256 20.4005ms  |diff| 9.54e-07
+  [pruneA_kd] epoch 1/10  loss 0.1554  test_acc 88.42%  (10.5s)
+  [pruneA_kd] epoch 2/10  loss 0.2373  test_acc 89.40%  (10.3s)
+  [pruneA_kd] epoch 3/10  loss 0.2314  test_acc 90.37%  (10.5s)
+  [pruneA_kd] epoch 4/10  loss 0.1831  test_acc 91.38%  (10.5s)
+  [pruneA_kd] epoch 5/10  loss 0.1311  test_acc 91.64%  (10.4s)
+  [pruneA_kd] epoch 6/10  loss 0.0948  test_acc 92.39%  (10.4s)
+  [pruneA_kd] epoch 7/10  loss 0.0716  test_acc 92.59%  (10.4s)
+  [pruneA_kd] epoch 8/10  loss 0.0602  test_acc 92.66%  (10.4s)
+  [pruneA_kd] epoch 9/10  loss 0.0557  test_acc 92.84%  (10.3s)
+  [pruneA_kd] epoch 10/10  loss 0.0539  test_acc 92.80%  (10.3s)
+[sweep] pruneA_kd: acc 92.80%  params 5.40M (nnz 5.40M)  MACs 206.3M (nnz 206.3M)  ONNX 20.6MB (gz 19.1)  ORT-1T 4.65ms  ORT-4T 2.66ms  GPU-b256 20.6357ms  |diff| 2.86e-06
+[sweep] elapsed 3.4 min
+
+[sweep] === unstr30 (unstructured, l1) — acc before fine-tune: 92.91%
+  [unstr30_ce] epoch 1/10  loss 0.0109  test_acc 92.40%  (12.3s)
+  [unstr30_ce] epoch 2/10  loss 0.0149  test_acc 92.59%  (10.6s)
+  [unstr30_ce] epoch 3/10  loss 0.0156  test_acc 92.42%  (10.8s)
+  [unstr30_ce] epoch 4/10  loss 0.0133  test_acc 92.52%  (10.7s)
+  [unstr30_ce] epoch 5/10  loss 0.0110  test_acc 92.56%  (10.6s)
+  [unstr30_ce] epoch 6/10  loss 0.0076  test_acc 92.65%  (10.5s)
+  [unstr30_ce] epoch 7/10  loss 0.0062  test_acc 92.74%  (10.5s)
+  [unstr30_ce] epoch 8/10  loss 0.0058  test_acc 92.78%  (10.5s)
+  [unstr30_ce] epoch 9/10  loss 0.0046  test_acc 92.91%  (10.5s)
+  [unstr30_ce] epoch 10/10  loss 0.0047  test_acc 92.91%  (10.5s)
+[sweep] unstr30_ce: acc 92.91%  params 14.99M (nnz 10.57M)  MACs 313.5M (nnz 275.9M)  ONNX 57.2MB (gz 41.5)  ORT-1T 9.61ms  ORT-4T 5.03ms  GPU-b256 34.6242ms  |diff| 1.91e-06
+  [unstr30_kd] epoch 1/10  loss 0.0465  test_acc 92.24%  (13.6s)
+  [unstr30_kd] epoch 2/10  loss 0.0523  test_acc 92.76%  (14.0s)
+  [unstr30_kd] epoch 3/10  loss 0.0455  test_acc 92.71%  (14.2s)
+  [unstr30_kd] epoch 4/10  loss 0.0414  test_acc 92.84%  (13.8s)
+  [unstr30_kd] epoch 5/10  loss 0.0368  test_acc 92.84%  (13.6s)
+  [unstr30_kd] epoch 6/10  loss 0.0338  test_acc 92.92%  (13.5s)
+  [unstr30_kd] epoch 7/10  loss 0.0294  test_acc 92.97%  (13.5s)
+  [unstr30_kd] epoch 8/10  loss 0.0274  test_acc 92.95%  (13.5s)
+  [unstr30_kd] epoch 9/10  loss 0.0268  test_acc 92.89%  (13.7s)
+  [unstr30_kd] epoch 10/10  loss 0.0259  test_acc 92.93%  (13.8s)
+[sweep] unstr30_kd: acc 92.93%  params 14.99M (nnz 10.57M)  MACs 313.5M (nnz 275.9M)  ONNX 57.2MB (gz 41.6)  ORT-1T 9.45ms  ORT-4T 5.74ms  GPU-b256 35.2294ms  |diff| 2.86e-06
+[sweep] elapsed 7.9 min
+
+[sweep] === unstr50 (unstructured, l1) — acc before fine-tune: 92.94%
+  [unstr50_ce] epoch 1/10  loss 0.0108  test_acc 92.39%  (10.5s)
+  [unstr50_ce] epoch 2/10  loss 0.0145  test_acc 92.55%  (10.7s)
+  [unstr50_ce] epoch 3/10  loss 0.0141  test_acc 92.72%  (10.9s)
+  [unstr50_ce] epoch 4/10  loss 0.0131  test_acc 92.46%  (10.8s)
+  [unstr50_ce] epoch 5/10  loss 0.0114  test_acc 92.56%  (10.6s)
+  [unstr50_ce] epoch 6/10  loss 0.0080  test_acc 92.73%  (10.5s)
+  [unstr50_ce] epoch 7/10  loss 0.0059  test_acc 92.73%  (10.5s)
+  [unstr50_ce] epoch 8/10  loss 0.0057  test_acc 92.76%  (10.4s)
+  [unstr50_ce] epoch 9/10  loss 0.0046  test_acc 92.95%  (10.4s)
+  [unstr50_ce] epoch 10/10  loss 0.0049  test_acc 92.92%  (10.4s)
+[sweep] unstr50_ce: acc 92.92%  params 14.99M (nnz 7.63M)  MACs 313.5M (nnz 247.8M)  ONNX 57.2MB (gz 32.1)  ORT-1T 9.92ms  ORT-4T 5.33ms  GPU-b256 34.0544ms  |diff| 3.81e-06
+  [unstr50_kd] epoch 1/10  loss 0.0470  test_acc 92.19%  (13.5s)
+  [unstr50_kd] epoch 2/10  loss 0.0510  test_acc 92.76%  (13.9s)
+  [unstr50_kd] epoch 3/10  loss 0.0446  test_acc 92.83%  (14.1s)
+  [unstr50_kd] epoch 4/10  loss 0.0401  test_acc 92.86%  (13.8s)
+  [unstr50_kd] epoch 5/10  loss 0.0360  test_acc 92.81%  (13.6s)
+  [unstr50_kd] epoch 6/10  loss 0.0332  test_acc 92.94%  (13.4s)
+  [unstr50_kd] epoch 7/10  loss 0.0292  test_acc 93.09%  (13.4s)
+  [unstr50_kd] epoch 8/10  loss 0.0273  test_acc 92.90%  (13.5s)
+  [unstr50_kd] epoch 9/10  loss 0.0268  test_acc 92.97%  (13.7s)
+  [unstr50_kd] epoch 10/10  loss 0.0258  test_acc 92.94%  (13.7s)
+[sweep] unstr50_kd: acc 92.94%  params 14.99M (nnz 7.63M)  MACs 313.5M (nnz 247.8M)  ONNX 57.2MB (gz 32.1)  ORT-1T 9.44ms  ORT-4T 4.98ms  GPU-b256 35.1797ms  |diff| 9.54e-07
+[sweep] elapsed 12.3 min
+
+[sweep] === unstr70 (unstructured, l1) — acc before fine-tune: 84.52%
+  [unstr70_ce] epoch 1/10  loss 0.0118  test_acc 92.32%  (10.4s)
+  [unstr70_ce] epoch 2/10  loss 0.0161  test_acc 92.25%  (10.6s)
+  [unstr70_ce] epoch 3/10  loss 0.0156  test_acc 92.52%  (10.8s)
+  [unstr70_ce] epoch 4/10  loss 0.0129  test_acc 92.50%  (10.7s)
+  [unstr70_ce] epoch 5/10  loss 0.0122  test_acc 92.60%  (10.6s)
+  [unstr70_ce] epoch 6/10  loss 0.0082  test_acc 92.74%  (10.5s)
+  [unstr70_ce] epoch 7/10  loss 0.0067  test_acc 92.55%  (10.4s)
+  [unstr70_ce] epoch 8/10  loss 0.0061  test_acc 92.65%  (10.4s)
+  [unstr70_ce] epoch 9/10  loss 0.0051  test_acc 92.69%  (10.4s)
+  [unstr70_ce] epoch 10/10  loss 0.0049  test_acc 92.79%  (10.4s)
+[sweep] unstr70_ce: acc 92.79%  params 14.99M (nnz 4.69M)  MACs 313.5M (nnz 206.6M)  ONNX 57.2MB (gz 21.8)  ORT-1T 9.75ms  ORT-4T 5.15ms  GPU-b256 33.7664ms  |diff| 1.43e-06
+  [unstr70_kd] epoch 1/10  loss 0.0534  test_acc 92.28%  (13.5s)
+  [unstr70_kd] epoch 2/10  loss 0.0534  test_acc 92.94%  (13.8s)
+  [unstr70_kd] epoch 3/10  loss 0.0459  test_acc 92.88%  (14.0s)
+  [unstr70_kd] epoch 4/10  loss 0.0405  test_acc 92.88%  (13.8s)
+  [unstr70_kd] epoch 5/10  loss 0.0370  test_acc 92.79%  (13.6s)
+  [unstr70_kd] epoch 6/10  loss 0.0341  test_acc 92.86%  (13.5s)
+  [unstr70_kd] epoch 7/10  loss 0.0302  test_acc 93.01%  (13.4s)
+  [unstr70_kd] epoch 8/10  loss 0.0283  test_acc 92.88%  (13.5s)
+  [unstr70_kd] epoch 9/10  loss 0.0278  test_acc 92.95%  (13.6s)
+  [unstr70_kd] epoch 10/10  loss 0.0267  test_acc 92.92%  (13.7s)
+[sweep] unstr70_kd: acc 92.92%  params 14.99M (nnz 4.69M)  MACs 313.5M (nnz 206.6M)  ONNX 57.2MB (gz 21.8)  ORT-1T 9.77ms  ORT-4T 5.06ms  GPU-b256 34.6662ms  |diff| 1.91e-06
+[sweep] elapsed 16.8 min
+
+[sweep] === unstr90 (unstructured, l1) — acc before fine-tune: 10.00%
+  [unstr90_ce] epoch 1/10  loss 0.0254  test_acc 92.23%  (10.3s)
+  [unstr90_ce] epoch 2/10  loss 0.0201  test_acc 92.47%  (10.5s)
+  [unstr90_ce] epoch 3/10  loss 0.0215  test_acc 92.44%  (10.7s)
+  [unstr90_ce] epoch 4/10  loss 0.0147  test_acc 92.09%  (10.6s)
+  [unstr90_ce] epoch 5/10  loss 0.0146  test_acc 92.12%  (10.5s)
+  [unstr90_ce] epoch 6/10  loss 0.0105  test_acc 92.62%  (10.4s)
+  [unstr90_ce] epoch 7/10  loss 0.0071  test_acc 92.61%  (10.3s)
+  [unstr90_ce] epoch 8/10  loss 0.0071  test_acc 92.65%  (10.3s)
+  [unstr90_ce] epoch 9/10  loss 0.0054  test_acc 92.74%  (10.3s)
+  [unstr90_ce] epoch 10/10  loss 0.0061  test_acc 92.79%  (10.3s)
+[sweep] unstr90_ce: acc 92.79%  params 14.99M (nnz 1.75M)  MACs 313.5M (nnz 132.7M)  ONNX 57.2MB (gz 10.4)  ORT-1T 9.53ms  ORT-4T 5.16ms  GPU-b256 32.549ms  |diff| 1.74e-06
+/kaggle/working/src/common.py:303: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+  [unstr90_kd] epoch 1/10  loss 0.1200  test_acc 91.89%  (13.4s)
+  [unstr90_kd] epoch 2/10  loss 0.0781  test_acc 92.36%  (13.7s)
+  [unstr90_kd] epoch 3/10  loss 0.0712  test_acc 92.65%  (13.9s)
+  [unstr90_kd] epoch 4/10  loss 0.0606  test_acc 92.85%  (13.7s)
+  [unstr90_kd] epoch 5/10  loss 0.0508  test_acc 92.77%  (13.5s)
+  [unstr90_kd] epoch 6/10  loss 0.0460  test_acc 92.87%  (13.4s)
+  [unstr90_kd] epoch 7/10  loss 0.0392  test_acc 92.93%  (13.3s)
+  [unstr90_kd] epoch 8/10  loss 0.0371  test_acc 92.98%  (13.3s)
+  [unstr90_kd] epoch 9/10  loss 0.0358  test_acc 93.05%  (13.4s)
+  [unstr90_kd] epoch 10/10  loss 0.0346  test_acc 92.90%  (13.5s)
+[sweep] unstr90_kd: acc 92.90%  params 14.99M (nnz 1.75M)  MACs 313.5M (nnz 132.7M)  ONNX 57.2MB (gz 10.4)  ORT-1T 9.33ms  ORT-4T 5.03ms  GPU-b256 33.6828ms  |diff| 2.86e-06
+[sweep] elapsed 21.1 min
+
+[sweep] === struct25 (structured, l1) — acc before fine-tune: 24.83%
+  [struct25_ce] epoch 1/10  loss 0.1356  test_acc 90.36%  (9.6s)
+  [struct25_ce] epoch 2/10  loss 0.0822  test_acc 90.43%  (7.6s)
+  [struct25_ce] epoch 3/10  loss 0.0698  test_acc 91.56%  (7.7s)
+  [struct25_ce] epoch 4/10  loss 0.0537  test_acc 91.58%  (7.8s)
+  [struct25_ce] epoch 5/10  loss 0.0403  test_acc 91.69%  (7.7s)
+  [struct25_ce] epoch 6/10  loss 0.0309  test_acc 92.17%  (7.6s)
+  [struct25_ce] epoch 7/10  loss 0.0228  test_acc 92.62%  (7.6s)
+  [struct25_ce] epoch 8/10  loss 0.0179  test_acc 92.68%  (7.5s)
+  [struct25_ce] epoch 9/10  loss 0.0147  test_acc 92.63%  (7.5s)
+  [struct25_ce] epoch 10/10  loss 0.0147  test_acc 92.73%  (7.4s)
+[sweep] struct25_ce: acc 92.73%  params 8.48M (nnz 8.48M)  MACs 176.7M (nnz 176.7M)  ONNX 32.4MB (gz 30.1)  ORT-1T 5.19ms  ORT-4T 3.06ms  GPU-b256 23.1538ms  |diff| 1.91e-06
+  [struct25_kd] epoch 1/10  loss 0.5773  test_acc 87.35%  (10.5s)
+  [struct25_kd] epoch 2/10  loss 0.4844  test_acc 87.65%  (10.6s)
+  [struct25_kd] epoch 3/10  loss 0.4221  test_acc 90.27%  (10.8s)
+  [struct25_kd] epoch 4/10  loss 0.3152  test_acc 89.74%  (10.8s)
+  [struct25_kd] epoch 5/10  loss 0.2373  test_acc 90.71%  (10.8s)
+  [struct25_kd] epoch 6/10  loss 0.1688  test_acc 92.06%  (10.7s)
+  [struct25_kd] epoch 7/10  loss 0.1279  test_acc 92.40%  (10.6s)
+  [struct25_kd] epoch 8/10  loss 0.1002  test_acc 92.79%  (10.6s)
+  [struct25_kd] epoch 9/10  loss 0.0845  test_acc 92.63%  (10.6s)
+  [struct25_kd] epoch 10/10  loss 0.0836  test_acc 92.82%  (10.6s)
+[sweep] struct25_kd: acc 92.82%  params 8.48M (nnz 8.48M)  MACs 176.7M (nnz 176.7M)  ONNX 32.4MB (gz 30.1)  ORT-1T 5.11ms  ORT-4T 2.94ms  GPU-b256 23.6137ms  |diff| 1.91e-06
+[sweep] elapsed 24.4 min
+
+[sweep] === struct50 (structured, l1) — acc before fine-tune: 10.00%
+  [struct50_ce] epoch 1/10  loss 0.4718  test_acc 84.91%  (4.5s)
+  [struct50_ce] epoch 2/10  loss 0.2531  test_acc 87.68%  (4.2s)
+  [struct50_ce] epoch 3/10  loss 0.2073  test_acc 88.56%  (4.2s)
+  [struct50_ce] epoch 4/10  loss 0.1688  test_acc 89.42%  (4.3s)
+  [struct50_ce] epoch 5/10  loss 0.1430  test_acc 89.28%  (4.3s)
+  [struct50_ce] epoch 6/10  loss 0.1153  test_acc 90.48%  (4.3s)
+  [struct50_ce] epoch 7/10  loss 0.0901  test_acc 91.04%  (4.3s)
+  [struct50_ce] epoch 8/10  loss 0.0744  test_acc 91.25%  (4.3s)
+  [struct50_ce] epoch 9/10  loss 0.0650  test_acc 91.23%  (4.2s)
+  [struct50_ce] epoch 10/10  loss 0.0601  test_acc 91.50%  (4.2s)
+[sweep] struct50_ce: acc 91.50%  params 3.82M (nnz 3.82M)  MACs 78.9M (nnz 78.9M)  ONNX 14.6MB (gz 13.5)  ORT-1T 2.04ms  ORT-4T 1.30ms  GPU-b256 12.4743ms  |diff| 2.15e-06
+  [struct50_kd] epoch 1/10  loss 1.5888  test_acc 80.03%  (7.4s)
+  [struct50_kd] epoch 2/10  loss 1.0384  test_acc 84.07%  (7.3s)
+  [struct50_kd] epoch 3/10  loss 0.8414  test_acc 85.61%  (7.3s)
+  [struct50_kd] epoch 4/10  loss 0.6928  test_acc 88.39%  (7.3s)
+  [struct50_kd] epoch 5/10  loss 0.5561  test_acc 88.29%  (7.3s)
+  [struct50_kd] epoch 6/10  loss 0.4573  test_acc 90.00%  (7.3s)
+  [struct50_kd] epoch 7/10  loss 0.3612  test_acc 90.46%  (7.3s)
+  [struct50_kd] epoch 8/10  loss 0.2923  test_acc 91.32%  (7.3s)
+  [struct50_kd] epoch 9/10  loss 0.2490  test_acc 91.38%  (7.3s)
+  [struct50_kd] epoch 10/10  loss 0.2380  test_acc 91.51%  (7.3s)
+[sweep] struct50_kd: acc 91.51%  params 3.82M (nnz 3.82M)  MACs 78.9M (nnz 78.9M)  ONNX 14.6MB (gz 13.6)  ORT-1T 2.15ms  ORT-4T 1.35ms  GPU-b256 12.4162ms  |diff| 2.86e-06
+[sweep] elapsed 26.5 min
+
+[sweep] === struct75 (structured, l1) — acc before fine-tune: 10.00%
+  [struct75_ce] epoch 1/10  loss 2.1868  test_acc 21.92%  (5.3s)
+  [struct75_ce] epoch 2/10  loss 1.3757  test_acc 56.93%  (2.4s)
+  [struct75_ce] epoch 3/10  loss 0.9850  test_acc 67.18%  (2.4s)
+  [struct75_ce] epoch 4/10  loss 0.8186  test_acc 69.95%  (2.4s)
+  [struct75_ce] epoch 5/10  loss 0.7157  test_acc 75.83%  (2.5s)
+  [struct75_ce] epoch 6/10  loss 0.6484  test_acc 77.72%  (2.4s)
+  [struct75_ce] epoch 7/10  loss 0.5940  test_acc 79.35%  (2.4s)
+  [struct75_ce] epoch 8/10  loss 0.5568  test_acc 80.86%  (2.4s)
+  [struct75_ce] epoch 9/10  loss 0.5271  test_acc 81.19%  (2.5s)
+  [struct75_ce] epoch 10/10  loss 0.5132  test_acc 81.51%  (2.4s)
+[sweep] struct75_ce: acc 81.51%  params 0.99M (nnz 0.99M)  MACs 20.0M (nnz 20.0M)  ONNX 3.8MB (gz 3.5)  ORT-1T 0.61ms  ORT-4T 0.49ms  GPU-b256 6.0461ms  |diff| 2.86e-06
+  [struct75_kd] epoch 1/10  loss 4.9717  test_acc 50.12%  (5.3s)
+  [struct75_kd] epoch 2/10  loss 3.0720  test_acc 64.20%  (5.3s)
+  [struct75_kd] epoch 3/10  loss 2.5071  test_acc 70.50%  (5.3s)
+  [struct75_kd] epoch 4/10  loss 2.1900  test_acc 73.41%  (5.3s)
+  [struct75_kd] epoch 5/10  loss 1.9541  test_acc 77.90%  (5.3s)
+  [struct75_kd] epoch 6/10  loss 1.7592  test_acc 77.37%  (5.3s)
+  [struct75_kd] epoch 7/10  loss 1.6045  test_acc 82.36%  (5.3s)
+  [struct75_kd] epoch 8/10  loss 1.4846  test_acc 83.30%  (5.3s)
+  [struct75_kd] epoch 9/10  loss 1.3784  test_acc 83.93%  (5.3s)
+  [struct75_kd] epoch 10/10  loss 1.3359  test_acc 83.92%  (5.3s)
+[sweep] struct75_kd: acc 83.92%  params 0.99M (nnz 0.99M)  MACs 20.0M (nnz 20.0M)  ONNX 3.8MB (gz 3.5)  ORT-1T 0.59ms  ORT-4T 0.43ms  GPU-b256 6.0421ms  |diff| 3.34e-06
+[sweep] elapsed 27.9 min
+
+[sweep] === struct50_bn_gamma (structured, bn_gamma) — acc before fine-tune: 10.00%
+  [struct50_bn_gamma_ce] epoch 1/10  loss 0.5140  test_acc 84.51%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 2/10  loss 0.2716  test_acc 87.45%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 3/10  loss 0.2171  test_acc 88.38%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 4/10  loss 0.1826  test_acc 88.57%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 5/10  loss 0.1506  test_acc 89.75%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 6/10  loss 0.1195  test_acc 90.07%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 7/10  loss 0.0970  test_acc 90.84%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 8/10  loss 0.0805  test_acc 91.36%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 9/10  loss 0.0685  test_acc 91.38%  (4.2s)
+  [struct50_bn_gamma_ce] epoch 10/10  loss 0.0638  test_acc 91.46%  (4.2s)
+[sweep] struct50_bn_gamma_ce: acc 91.46%  params 3.82M (nnz 3.82M)  MACs 78.9M (nnz 78.9M)  ONNX 14.6MB (gz 13.5)  ORT-1T 2.01ms  ORT-4T 1.24ms  GPU-b256 12.4345ms  |diff| 2.29e-06
+[sweep] elapsed 28.6 min
+
+[sweep] === struct50_random (structured, random) — acc before fine-tune: 10.00%
+  [struct50_random_ce] epoch 1/10  loss 0.5657  test_acc 82.62%  (4.2s)
+  [struct50_random_ce] epoch 2/10  loss 0.3157  test_acc 85.28%  (4.2s)
+  [struct50_random_ce] epoch 3/10  loss 0.2556  test_acc 86.92%  (4.2s)
+  [struct50_random_ce] epoch 4/10  loss 0.2112  test_acc 87.98%  (4.2s)
+  [struct50_random_ce] epoch 5/10  loss 0.1749  test_acc 88.43%  (4.2s)
+  [struct50_random_ce] epoch 6/10  loss 0.1427  test_acc 89.94%  (4.2s)
+  [struct50_random_ce] epoch 7/10  loss 0.1144  test_acc 90.11%  (4.2s)
+  [struct50_random_ce] epoch 8/10  loss 0.0942  test_acc 90.82%  (4.2s)
+  [struct50_random_ce] epoch 9/10  loss 0.0782  test_acc 90.75%  (4.2s)
+  [struct50_random_ce] epoch 10/10  loss 0.0767  test_acc 90.80%  (4.2s)
+[sweep] struct50_random_ce: acc 90.80%  params 3.82M (nnz 3.82M)  MACs 78.9M (nnz 78.9M)  ONNX 14.6MB (gz 13.5)  ORT-1T 2.01ms  ORT-4T 1.33ms  GPU-b256 12.3464ms  |diff| 1.91e-06
+[sweep] elapsed 29.4 min

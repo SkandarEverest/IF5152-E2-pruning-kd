@@ -7,7 +7,16 @@
 **Question:** does pruning give the accuracy, size and speed the paper reports? Does *unstructured* sparsity produce any real
 wall-clock speedup on dense hardware? Does KD recover the accuracy lost to pruning?
 
-Report: [`report.md`](report.md). Figures and tables: [`results/`](results/).
+Report: [`report.md`](report.md). Figures and tables: [`results/`](results/) (`summary.md` has every number).
+
+**Headline results (Kaggle T4 + 4-vCPU Xeon, seed 42):**
+
+| Model | Top-1 | Params | MACs | ONNX MB | ORT CPU 1-thread speedup |
+|---|---|---|---|---|---|
+| VGG-16-BN dense | 92.92 % | 15.0 M | 313 M | 57.2 | 1.00× |
+| Li et al. pruned-A + fine-tune | 92.89 % | 5.4 M | 206 M | 20.6 | 2.11× |
+| 90 % unstructured + KD | 92.90 % | 15.0 M (1.75 M non-zero) | 313 M | 57.2 | 1.04× |
+| 75 % filters + KD | 83.92 % | 0.99 M | 20 M | 3.8 | 16.9× |
 
 ## Reproduce
 
@@ -34,6 +43,6 @@ src/common.py         data (GPU-resident CIFAR-10 + GPU augmentation), CIFAR VGG
 src/prune.py          global-L1 unstructured pruning; Li et al. L1 filter pruning (+ BN-gamma / random criteria), pruned-A config
 src/train_baseline.py src/sweep.py src/sparse_probe.py src/plots.py
 notebooks/            self-contained Kaggle notebook (with saved outputs)
-results/              csv, json env dumps, logs, figures, summary.md
+results/              csv, json env dumps, logs, figures, summary.md (sparse_probe_m1_local.csv = same probe on a local Apple M1)
 docs/                 AI-tool audit notes
 ```

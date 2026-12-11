@@ -115,10 +115,18 @@ def fig_tradeoff(rows, dense, out):
             ax.scatter([r["ort1_p50_ms"] for r in sub], [r["acc"] for r in sub], marker=mk, s=60,
                        color=col, facecolors=col if ft == "ce" else "white", edgecolors=col, linewidths=1.5,
                        label=f"{kind} + {ft.upper()}")
-            for r in sub:
-                ax.annotate(r["config"], (r["ort1_p50_ms"], r["acc"]), fontsize=7, xytext=(4, -3), textcoords="offset points")
+            if kind == "structured" and ft == "kd":  # one label per config
+                for r in sub:
+                    off = (-30, -16) if r["config"] == "pruneA" else (6, 4)
+                    ax.annotate(r["config"], (r["ort1_p50_ms"], r["acc"]), fontsize=8, xytext=off, textcoords="offset points")
+    un = [r for r in rows if r["kind"] == "unstructured"]
+    if un:
+        lo, hi = min(r["ort1_p50_ms"] for r in un), max(r["ort1_p50_ms"] for r in un)
+        ax.annotate(f"unstr30–90 (CE & KD):\nall {lo:.1f}–{hi:.1f} ms", (lo, min(r["acc"] for r in un)), fontsize=8,
+                    xytext=(-95, -40), textcoords="offset points", arrowprops=dict(arrowstyle="->", color=C_UN), color=C_UN)
     ax.scatter([dense["ort1_p50_ms"]], [dense["acc"]], marker="*", s=200, color=C_DN, label="dense", zorder=4)
-    ax.set_xlabel("Measured latency, ONNX Runtime CPU 1 thread, batch 1 (ms, p50)")
+    ax.set_xscale("log")
+    ax.set_xlabel("Measured latency, ONNX Runtime CPU 1 thread, batch 1 (ms, p50, log scale)")
     ax.set_ylabel("CIFAR-10 test top-1 (%)")
     ax.set_title("Accuracy vs. actual latency")
     ax.grid(alpha=0.3)

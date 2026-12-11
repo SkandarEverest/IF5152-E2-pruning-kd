@@ -28,4 +28,6 @@ Tool: Claude Code (Claude Opus 5.5) in VS Code. I reviewed every file, and verif
   Fix: give `__init__.py` a comment line, and add a check that no `%%writefile` cell is empty. Lesson: smoke-test the
   artifact that actually gets deployed (the notebook), not only the code it is built from.
 
-(add any further issues seen while running on Kaggle here)
+- **Warning investigated on Kaggle: `lr_scheduler.step()` before `optimizer.step()`.** With fp16 AMP, `GradScaler` skips
+  the first optimizer step(s) when the initial loss scale (2^16) produces inf/NaN gradients. The loop calls `sched.step()` every
+  iteration regardless, so the cosine schedule starts one step late (out of 9,800 baseline steps). Judged benign and documented.
