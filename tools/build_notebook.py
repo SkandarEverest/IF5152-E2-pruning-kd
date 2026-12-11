@@ -77,6 +77,55 @@ nb = {
 }
 os.makedirs(os.path.join(ROOT, "notebooks"), exist_ok=True)
 out = os.path.join(ROOT, "notebooks", "e2_pruning_kd.ipynb")
-with open(out, "w") as f:
-    json.dump(nb, f, indent=1)
-print("wrote", out)
+
+
+def _has_outputs(path):
+    try:
+        with open(path) as f:
+            return any(c.get("outputs") for c in json.load(f)["cells"] if c["cell_type"] == "code")
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+if _has_outputs(out):  # never clobber the executed Kaggle run (it is the reported evidence)
+    print("skip", out, "(already contains executed outputs)")
+else:
+    with open(out, "w") as f:
+        json.dump(nb, f, indent=1)
+    print("wrote", out)
+
+
+# --------------------------------------------------------------------------------------------------
+# Second, small notebook: BN-recalibration root-cause diagnostic (needs the first run's checkpoint)
+# --------------------------------------------------------------------------------------------------
+cells2 = [
+    md("""
+# IF5152 E2 — Root-cause diagnostic: is the pre-fine-tuning collapse caused by stale BatchNorm statistics?
+
+**Setup on Kaggle:** *Accelerator: GPU T4*, *Internet: On*, and **Add Input → Your Work → the notebook that ran the main
+sweep** (its output contains `checkpoints/vgg16_baseline.pt`). Then **Save Version → Save & Run All**. It takes about 5 min
+(no training). Download `bn_recalib_results.zip` from the Output.
+"""),
+    code("""
+import os, glob
+os.chdir("/kaggle/working" if os.path.isdir("/kaggle/working") else ".")
+!nvidia-smi --query-gpu=name,memory.total --format=csv
+print("checkpoint candidates:", glob.glob("/kaggle/input/**/vgg16_baseline.pt", recursive=True))
+!mkdir -p src results/logs
+"""),
+]
+for fn in ["__init__.py", "common.py", "prune.py", "bn_recalib.py"]:
+    with open(os.path.join(ROOT, "src", fn)) as f:
+        cells2.append(code(f"%%writefile src/{fn}\n{f.read()}"))
+cells2 += [
+    code("!python -u -m src.bn_recalib --data /tmp/data 2>&1 | tee results/logs/bn_recalib.log"),
+    code("!cat results/bn_recalib.csv && rm -f bn_recalib_results.zip && zip -qr bn_recalib_results.zip results && ls -la bn_recalib_results.zip"),
+]
+for c in cells2:
+    src = "".join(c["source"])
+    assert not (src.startswith("%%writefile") and len(src.splitlines()) < 2), "empty %%writefile cell"
+nb2 = dict(nb, cells=cells2)
+out2 = os.path.join(ROOT, "notebooks", "e2_bn_recalib.ipynb")
+with open(out2, "w") as f:
+    json.dump(nb2, f, indent=1)
+print("wrote", out2)
