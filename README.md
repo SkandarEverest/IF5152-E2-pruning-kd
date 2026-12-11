@@ -35,6 +35,8 @@ python -m src.plots                                 # figures + results/summary.
 Smoke test without a GPU or download: `E2_SYNTHETIC=1 python -m src.train_baseline --quick --device cpu`, and likewise for `src.sweep --quick`.
 `python tools/build_notebook.py` regenerates the notebook from `src/`.
 
+`notebooks/e2_pruning_kd.ipynb` is the executed Kaggle run with saved outputs. Afterwards, only label placement in `fig3` was changed (`src/plots.py`); the figures in `results/` were regenerated from the same CSVs.
+
 Seed = 42 everywhere. `cudnn.benchmark=True` is used, so runs are seeded but not bitwise deterministic.
 
 ## Layout
