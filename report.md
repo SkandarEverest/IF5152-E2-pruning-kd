@@ -68,12 +68,30 @@
 - With the paper's own reporting convention (best epoch), pruning costs no accuracy: +0.04 pp for us vs +0.15 pp in the paper.
 - The 0.44 pp absolute gap (92.96 vs 93.40) is mostly the weaker baseline (G1, 0.33 pp). With a single seed, we cannot resolve the rest.
 
-**Pruned-A collapses to 13 % before retraining.** The paper's sensitivity analysis prunes *"each layer independently"* (§3.2). We prune seven layers at once. We have two hypotheses, neither tested yet:
+**Pruned-A collapses to 13 % before retraining. Why?** The paper's sensitivity analysis prunes *"each layer independently"* (§3.2), but we prune seven layers at once. Two candidate causes:
 
-- **(i) The weight-norm signal is weak.** BatchNorm after each conv cancels out the scale of a filter's weights, so their L1 norm says little about the filter's importance. Supporting this, L1, BN-γ and random selection all give chance accuracy before fine-tuning (§5.2).
-- **(ii) BN statistics go stale.** The deleted post-ReLU channels have non-zero mean, which shifts the next layer's inputs. The downstream BN statistics don't reflect this, and the error compounds layer by layer.
+- **(a) Stale BN statistics.** The deleted post-ReLU channels have non-zero mean, which shifts the next layer's inputs. The downstream BN layers still normalize with statistics measured on the unpruned network, so the error compounds layer by layer.
+- **(b) Real information loss.**
 
-Re-estimating the BN statistics before evaluation would test (ii).
+**Test** (`src/bn_recalib.py`, `notebooks/e2_bn_recalib.ipynb`): after pruning, reset every BN layer's running statistics and re-estimate them from N un-augmented training images. This uses forward passes only, with no gradients and no weight changes.
+
+| Config | As pruned | BN recal. N = 500 | N = 2000 | N = 10000 | After 10-ep CE fine-tune |
+|---|---|---|---|---|---|
+| dense (control) | 92.92 | 92.63 | 92.58 | 92.55 | – |
+| pruned-A | 12.99 | 88.64 | **89.29** | 89.25 | 92.89 |
+| struct25 | 24.83 | 83.89 | 84.55 | 84.52 | 92.73 |
+| unstr70 / unstr90 | 84.52 / 10.00 | 92.58 / 88.48 | 92.57 / 87.30 | 92.55 / 87.11 | 92.79 / 92.79 |
+| struct50: L1 / BN-γ / random | 10.00 (all) | 47.62 / 46.79 / 46.64 | 48.61 / 47.06 / 46.69 | 48.30 / 46.84 / 46.83 | 91.50 / 91.46 / 90.80 |
+| struct75 | 10.00 | 15.37 | 15.45 | 15.65 | 81.51 |
+
+**Result: cause (a) dominates at moderate pruning.**
+
+- **Pruned-A:** recalibration alone restores 89.3 %, recovering 76 of the 80 lost points with zero gradient steps. Fine-tuning closes only the remaining 3.6 pp. unstr90 and struct25 behave the same way.
+- **Heavy pruning is different:** struct50 recovers only to about 48 % and struct75 to about 15 %. Here real information loss (b) dominates, and only retraining helps.
+- **500 images are enough;** the effect saturates by N = 2000.
+- **Caveat on the control:** the dense model loses about 0.35 pp under recalibration. Its original statistics were averaged over augmented (cropped and flipped) batches, while recalibration uses plain images, so the recalibrated numbers are biased slightly low.
+- **The criterion matters little:** even with clean BN statistics, the three criteria differ by only 1.9 pp at 50 % (L1 48.6 vs random 46.7). This fits BatchNorm cancelling the weight scale, which makes a filter's L1 norm a weak signal of its importance.
+- **Practical upshot:** much of what "retraining" recovers is BN re-estimation, which costs seconds rather than epochs.
 
 **Deployment cost** (ORT = ONNX Runtime on CPU, batch 1, median over 200 runs; GPU = PyTorch):
 
@@ -135,7 +153,7 @@ Across all 8 unstructured runs, the speedup is 0.97–1.04× on 1 thread, 1.02�
 - **Structured dominates the accuracy–latency frontier.** Pruned-A and struct25 are about 2× faster at ≤ 0.2 pp cost. struct50 is 4.7× faster at −1.4 pp. At 75 % (0.99 M params) capacity runs out: −11.4 pp with CE.
 - **KD pays off only when the capacity gap is large.** It adds +2.41 pp at struct75, and that student is ahead from the first epoch (50.1 % vs 21.9 %). Elsewhere the difference is within ±0.13 pp, which a single seed cannot resolve. For pruned-A, KD lags slightly: the student can already match its teacher, so the soft-target term (α = 0.7) mostly replaces useful hard-label signal.
 
-**5.2 Pruning criterion** (50 % uniform, CE fine-tune): L1 **91.50 %** · BN-|γ| 91.46 % · random 90.80 %. All three are at chance (10.00 %) before fine-tuning. L1 is about as good as BN-γ and beats random by 0.7 pp, in line with the paper's finding that smallest-filter pruning beats random pruning (§4.4). But retraining matters far more than the choice of criterion. Latency is the same for all three, because they produce identical shapes.
+**5.2 Pruning criterion** (50 % uniform, CE fine-tune): L1 **91.50 %** · BN-|γ| 91.46 % · random 90.80 %. All three are at chance (10.00 %) before fine-tuning, and within 1.9 pp of each other after BN recalibration (§3). L1 is about as good as BN-γ and beats random by 0.7 pp, in line with the paper's finding that smallest-filter pruning beats random pruning (§4.4). But retraining matters far more than the choice of criterion. Latency is the same for all three, because they produce identical shapes.
 
 More figures are in `results/`: `fig1` (accuracy vs sparsity), `fig4` (model size), `fig5` (sparse-kernel probe) and `fig6` (fine-tuning curves).
 
@@ -162,8 +180,9 @@ More figures are in `results/`: `fig1` (accuracy vs sparsity), `fig4` (model siz
 ## 7. Conclusion
 
 - **Li et al.'s pruned-A replicates.** Compression matches exactly, and with no accuracy loss relative to our baseline: +0.04 pp at the best epoch, against the paper's +0.15 pp.
+- **The collapse before retraining is mostly stale BatchNorm statistics.** Re-estimating them with no training restores pruned-A from 13.0 % to 89.3 %. Only heavy pruning (≥ 50 %) truly loses information.
 - **Filter pruning turns FLOPs into real speed**, 2.1× to 15.8× on CPU. At batch 1, weight traffic predicts the gain better than FLOPs do.
 - **Unstructured sparsity up to 90 % gives about 1.0× and an unchanged model file.** The deployed graph is dense, global pruning removes MAC-light weights, and sparse kernels only break even at about 80–99 % sparsity, depending on the hardware.
 - **KD is worth adding only at aggressive compression** (+2.4 pp at 75 %).
 
-**Reproduce:** executed run at https://www.kaggle.com/code/skandareverest/notebook2e147745d5. To rerun on Kaggle (T4, Internet on), import `notebooks/e2_pruning_kd.ipynb` and run **Save & Run All** (about 67 minutes). This regenerates every number and figure in `results/`.
+**Reproduce:** executed run at https://www.kaggle.com/code/skandareverest/notebook2e147745d5. To rerun on Kaggle (T4, Internet on), import `notebooks/e2_pruning_kd.ipynb` and run **Save & Run All** (about 67 minutes). This regenerates every number and figure in `results/`. The BN diagnostic (`notebooks/e2_bn_recalib.ipynb`, about 5 minutes) needs the first run's output attached as an input, for its checkpoint.

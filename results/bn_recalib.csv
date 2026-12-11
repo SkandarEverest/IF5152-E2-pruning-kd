@@ -1,0 +1,10 @@
+config,kind,criterion,acc_pruned,acc_recal_500,acc_recal_2000,acc_recal_10000
+dense,dense,-,92.92,92.63,92.58,92.55
+pruneA,structured,l1,12.99,88.64,89.29,89.25
+struct25,structured,l1,24.83,83.89,84.55,84.52
+struct50,structured,l1,10.0,47.62,48.61,48.3
+struct75,structured,l1,10.0,15.37,15.45,15.65
+struct50_bn_gamma,structured,bn_gamma,10.0,46.79,47.06,46.84
+struct50_random,structured,random,10.0,46.64,46.69,46.83
+unstr70,unstructured,l1,84.52,92.58,92.57,92.55
+unstr90,unstructured,l1,10.0,88.48,87.3,87.11

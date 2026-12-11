@@ -33,11 +33,12 @@ python -m src.train_baseline --epochs 50            # dense VGG-16-BN baseline /
 python -m src.sweep --ft-epochs 10                  # pruning x {CE, KD} sweep               -> results/sweep.csv
 python -m src.sparse_probe                          # dense vs CSR sparse GEMM probe         -> results/sparse_probe.csv
 python -m src.plots                                 # figures + results/summary.md
+python -m src.bn_recalib                            # root-cause diagnostic: BN recalibration after pruning -> results/bn_recalib.csv
 ```
 Smoke test without a GPU or download: `E2_SYNTHETIC=1 python -m src.train_baseline --quick --device cpu`, and likewise for `src.sweep --quick`.
 `python tools/build_notebook.py` regenerates the notebook from `src/`.
 
-`notebooks/e2_pruning_kd.ipynb` is the executed Kaggle run with saved outputs. Afterwards, only label placement in `fig3` was changed (`src/plots.py`); the figures in `results/` were regenerated from the same CSVs.
+`notebooks/e2_pruning_kd.ipynb` is the executed Kaggle run with saved outputs. `notebooks/e2_bn_recalib.ipynb` is the executed follow-up diagnostic (about 5 minutes). On Kaggle, attach the first notebook's output as an input (*Add Input → Your Work*) so it can load `checkpoints/vgg16_baseline.pt`. Afterwards, only label placement in `fig3` was changed (`src/plots.py`); the figures in `results/` were regenerated from the same CSVs.
 
 Seed = 42 everywhere. `cudnn.benchmark=True` is used, so runs are seeded but not bitwise deterministic.
 
